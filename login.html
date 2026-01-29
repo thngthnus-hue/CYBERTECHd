@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access Terminal | CyberTech</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="d-flex align-items-center justify-content-center" style="min-height: 100vh;">
+
+    <!-- AI Background -->
+    <canvas id="ai-background" style="position: fixed; top: 0; left: 0; z-index: -2;"></canvas>
+    <div class="bg-overlay"></div>
+
+    <!-- MAIN CONTAINER (Sliding Effect) -->
+    <div class="login-container" id="container">
+        
+        <!-- 1. SIGN UP FORM (สมัครสมาชิก) -->
+        <div class="form-container sign-up-container">
+            <form onsubmit="handleRegister(event)" class="h-100 justify-content-center d-flex flex-column">
+                <h1 class="font-cyber text-pink mb-3">CREATE ACCOUNT</h1>
+                <div class="social-container mb-3">
+                    <a href="#" class="btn btn-outline-light rounded-circle mx-1"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="btn btn-outline-light rounded-circle mx-1"><i class="fab fa-google"></i></a>
+                    <a href="#" class="btn btn-outline-light rounded-circle mx-1"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+                <span class="text-secondary small mb-3">or use your email for registration</span>
+                <input type="text" id="r-name" class="form-control mb-2" placeholder="Full Name (ชื่อจริง)" required />
+                <input type="text" id="r-user" class="form-control mb-2" placeholder="Username (ไอดี)" required />
+                <input type="password" id="r-pass" class="form-control mb-2" placeholder="Password (รหัสผ่าน)" required />
+                <input type="text" id="r-addr" class="form-control mb-3" placeholder="Address (ที่อยู่จัดส่ง)" required />
+                <button class="btn btn-neon-pink rounded-pill px-5">SIGN UP</button>
+            </form>
+        </div>
+
+        <!-- 2. SIGN IN FORM (เข้าสู่ระบบ) -->
+        <div class="form-container sign-in-container">
+            <form onsubmit="handleLogin(event)" class="h-100 justify-content-center d-flex flex-column">
+                <h1 class="font-cyber text-cyan mb-3">LOGIN SYSTEM</h1>
+                <div class="social-container mb-3">
+                    <a href="#" class="btn btn-outline-light rounded-circle mx-1"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="btn btn-outline-light rounded-circle mx-1"><i class="fab fa-google"></i></a>
+                    <a href="#" class="btn btn-outline-light rounded-circle mx-1"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+                <span class="text-secondary small mb-3">or use your account</span>
+                <input type="text" id="l-user" class="form-control mb-2" placeholder="Username" required />
+                <input type="password" id="l-pass" class="form-control mb-3" placeholder="Password" required />
+                <a href="#" class="text-decoration-none text-muted small mb-3">Forgot your password?</a>
+                <button class="btn btn-neon rounded-pill px-5">SIGN IN</button>
+            </form>
+        </div>
+
+        <!-- 3. OVERLAY (แผ่นสไลด์บัง) -->
+        <div class="overlay-container">
+            <div class="overlay">
+                <div class="overlay-panel overlay-left">
+                    <h1 class="font-cyber fw-bold">WELCOME BACK!</h1>
+                    <p class="mb-4">To keep connected with us please login with your personal info</p>
+                    <button class="btn btn-outline-light rounded-pill px-5" id="signIn">SIGN IN</button>
+                </div>
+                <div class="overlay-panel overlay-right">
+                    <h1 class="font-cyber fw-bold">HELLO, FRIEND!</h1>
+                    <p class="mb-4">Enter your personal details and start journey with CyberTech</p>
+                    <button class="btn btn-outline-light rounded-pill px-5" id="signUp">SIGN UP</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ปุ่มกลับหน้าแรก -->
+    <a href="index.html" class="position-absolute top-0 start-0 m-4 text-white text-decoration-none font-cyber">
+        <i class="fas fa-arrow-left me-2"></i> BACK TO HOME
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="script.js"></script>
+    <script>
+        // Logic สลับแผ่นสไลด์
+        const signUpButton = document.getElementById('signUp');
+        const signInButton = document.getElementById('signIn');
+        const container = document.getElementById('container');
+
+        signUpButton.addEventListener('click', () => {
+            container.classList.add("right-panel-active");
+        });
+
+        signInButton.addEventListener('click', () => {
+            container.classList.remove("right-panel-active");
+        });
+
+        // เช็คว่ากดมาจากปุ่ม Register หน้าแรกไหม
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('mode') === 'register') {
+                container.classList.add("right-panel-active");
+            }
+        }
+
+        // Logic Login (เรียกใช้ DB จาก script.js)
+        function handleLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('l-user').value;
+            const p = document.getElementById('l-pass').value;
+            
+            if(u === 'admin' && p === 'admin') {
+                localStorage.setItem('cyber_current_user', JSON.stringify({username:'admin', name:'System Admin', role:'admin'}));
+                window.location.href = 'admin.html';
+                return;
+            }
+
+            const users = DB.getData('cyber_users');
+            const found = users.find(user => user.username === u && user.password === p);
+            
+            if (found) {
+                localStorage.setItem('cyber_current_user', JSON.stringify({ ...found, role: 'user' }));
+                Swal.fire({ icon: 'success', title: 'ACCESS GRANTED', background: '#000', color: '#fff', timer: 1500, showConfirmButton: false }).then(() => window.location.href = 'Shop Gallery.html');
+            } else {
+                Swal.fire({ icon: 'error', title: 'ACCESS DENIED', text: 'Invalid Credentials', background: '#000', color: '#fff' });
+            }
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const users = DB.getData('cyber_users');
+            const newUser = {
+                name: document.getElementById('r-name').value,
+                username: document.getElementById('r-user').value,
+                password: document.getElementById('r-pass').value,
+                address: document.getElementById('r-addr').value,
+                role: 'user'
+            };
+
+            if (users.find(u => u.username === newUser.username)) {
+                Swal.fire({ icon: 'error', title: 'User Exists', text: 'Username นี้ถูกใช้แล้ว', background: '#000', color: '#fff' });
+                return;
+            }
+
+            users.push(newUser);
+            DB.setData('cyber_users', users);
+            Swal.fire({ icon: 'success', title: 'REGISTRY SUCCESS', text: 'สมัครสมาชิกสำเร็จ! กรุณาเข้าสู่ระบบ', background: '#000', color: '#fff' }).then(() => {
+                container.classList.remove("right-panel-active"); // สไลด์กลับมาหน้า Login
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberTech | The Future is Here</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <canvas id="ai-background" style="position: fixed; top: 0; left: 0; z-index: -2;"></canvas>
+    <div class="bg-overlay"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-cyber fixed-top">
+        <div class="container">
+            <a class="navbar-brand text-cyan fs-2 fw-bold font-cyber" href="index.html">
+                <i class="fas fa-robot me-2"></i>CYBERTECH
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto text-uppercase fw-bold gap-3 align-items-center">
+                    <li class="nav-item"><a class="nav-link active text-cyan" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Shop Gallery.html">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Profile.html">Team</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item" id="auth-menu">
+                        <!-- ปุ่ม Login/Register จะโผล่ตรงนี้จาก script.js -->
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="d-flex align-items-center justify-content-center text-center" style="min-height: 100vh;">
+        <div class="container">
+            <div class="cyber-card p-5 d-inline-block mx-3" style="max-width: 800px;">
+                <div class="mb-4">
+                    <span class="badge bg-danger rounded-pill px-3 py-2 font-cyber">NEW ARRIVAL 2077</span>
+                </div>
+                <h1 class="display-1 font-cyber text-white mb-4 fw-bold title-glow" style="letter-spacing: 5px;">CYBER TECH</h1>
+                <p class="lead text-gray-300 mb-5 mx-auto text-white-50" style="font-weight: 300;">
+                    สัมผัสเทคโนโลยีแห่งอนาคต AI, Quantum Computing และ Gadget สุดล้ำ<br>
+                    เปลี่ยนโลกของคุณให้เป็น Cyberpunk วันนี้
+                </p>
+                
+                <div class="d-flex justify-content-center gap-3 flex-wrap">
+                    <a href="Shop Gallery.html" class="btn btn-neon btn-lg px-5 py-3">
+                        <i class="fas fa-shopping-bag me-2"></i> SHOP NOW
+                    </a>
+                    <a href="login.html" class="btn btn-neon-pink btn-lg px-5 py-3">
+                        <i class="fas fa-user-plus me-2"></i> JOIN US
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

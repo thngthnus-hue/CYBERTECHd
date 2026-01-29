@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberTech | Shop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <canvas id="ai-background" style="position: fixed; top: 0; left: 0; z-index: -2;"></canvas>
+    <div class="bg-overlay"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-cyber fixed-top">
+        <div class="container-fluid px-3 px-lg-5">
+            <a class="navbar-brand text-cyan fs-2 fw-bold" href="index.html">
+                <i class="fas fa-robot me-2"></i>CYBERTECH
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto gap-3 align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active text-cyan" href="Shop Gallery.html">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Profile.html">Team</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    
+                    <!-- ปุ่มตะกร้า (Cart Button) -->
+                    <li class="nav-item position-relative">
+                        <button class="btn btn-neon-pink btn-sm px-4 rounded-pill" data-bs-toggle="modal" data-bs-target="#checkoutModal" onclick="CartManager.openModal()">
+                            <i class="fas fa-shopping-cart me-2"></i> <span id="cart-badge" class="badge bg-danger rounded-pill" style="display:none;">0</span>
+                        </button>
+                    </li>
+                    
+                    <!-- พื้นที่สำหรับปุ่ม Login/Logout (JS จะมาเติมตรงนี้) -->
+                    <li class="nav-item" id="nav-auth">
+                        <a href="login.html" class="btn btn-outline-light btn-sm">LOGIN</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <div class="container text-center pt-5 mt-5">
+        <h1 class="font-cyber text-white title-glow display-4 mt-4">PRODUCT GALLERY</h1>
+        
+        <!-- Filter Buttons -->
+        <div class="d-flex justify-content-center gap-3 mt-4 flex-wrap">
+            <button onclick="ShopUI.render('all')" class="btn btn-outline-light rounded-pill px-4">ALL</button>
+            <button onclick="ShopUI.render('gpu')" class="btn btn-outline-info rounded-pill px-4">GPU</button>
+            <button onclick="ShopUI.render('cpu')" class="btn btn-outline-primary rounded-pill px-4">CPU</button>
+            <button onclick="ShopUI.render('ai')" class="btn btn-outline-danger rounded-pill px-4">ROBOTS</button>
+            <button onclick="ShopUI.render('gadget')" class="btn btn-outline-warning rounded-pill px-4">GADGETS</button>
+        </div>
+    </div>
+
+    <!-- Product Grid (สินค้าจะโผล่ตรงนี้) -->
+    <div class="container py-5">
+        <div id="product-grid" class="row g-4">
+            <!-- JS จะสร้างการ์ดสินค้ามาใส่ตรงนี้ครับ -->
+        </div>
+    </div>
+
+    <!-- Checkout Modal (หน้าตะกร้าสินค้า) -->
+    <div class="modal fade" id="checkoutModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content bg-glass-dark-solid border border-cyan text-white shadow-lg">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title font-cyber text-cyan"><i class="fas fa-shopping-bag me-2"></i>YOUR CART</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    
+                    <!-- รายการสินค้าในตะกร้า -->
+                    <div id="cart-items-container" class="mb-3"></div>
+                    
+                    <!-- สรุปยอด -->
+                    <div id="cart-summary" class="mb-4"></div>
+
+                    <!-- ฟอร์มสั่งซื้อ -->
+                    <form id="checkout-form" class="d-none" onsubmit="CartManager.processCheckout(event)">
+                        <h6 class="text-pink font-cyber mb-3">SHIPPING INFO</h6>
+                        <div class="row g-3">
+                            <div class="col-md-12">
+                                <input type="text" id="c-name" class="form-control bg-dark text-white border-secondary" placeholder="ชื่อ-นามสกุล" required>
+                            </div>
+                            <div class="col-12">
+                                <textarea id="c-addr" class="form-control bg-dark text-white border-secondary" rows="2" placeholder="ที่อยู่จัดส่ง" required></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-neon w-100 mt-4 py-2 fw-bold">CONFIRM ORDER</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="script.js"></script>
+</body>
+</html>

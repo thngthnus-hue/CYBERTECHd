@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal | Restricted</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>body { background: #000; }</style>
+</head>
+<body class="d-flex align-items-center justify-content-center" style="min-height: 100vh;">
+
+    <!-- Background & Music (ทำงานอัตโนมัติจาก script.js) -->
+    <canvas id="ai-background" style="position: fixed; top: 0; left: 0; z-index: -2;"></canvas>
+    <div class="bg-overlay"></div>
+
+    <div class="cyber-panel p-5 text-center border border-danger shadow-lg" style="max-width: 400px; width: 100%;">
+        <h2 class="font-cyber text-danger mb-3 fw-bold">ADMIN ACCESS</h2>
+        <p class="text-white small mb-4">RESTRICTED AREA (พื้นที่หวงห้าม)</p>
+        
+        <form onsubmit="adminLogin(event)">
+            <input type="text" id="a-user" class="form-control bg-dark text-white border-danger mb-3 fw-bold" placeholder="Admin ID">
+            <input type="password" id="a-pass" class="form-control bg-dark text-white border-danger mb-4 fw-bold" placeholder="Passcode">
+            <button class="btn btn-outline-danger w-100 fw-bold py-2 font-cyber">UNLOCK SYSTEM</button>
+        </form>
+        
+        <div class="mt-4 border-top border-secondary pt-3">
+            <a href="index.html" class="text-muted small text-decoration-none">Back to Shop</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="script.js"></script> <!-- โหลด Script หลักก่อนเพื่อเอาฟังก์ชันเพลง -->
+    <script>
+        function adminLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('a-user').value;
+            const p = document.getElementById('a-pass').value;
+
+            if (u === 'admin' && p === 'admin') {
+                const adminUser = { username: 'admin', name: 'System Admin', role: 'admin' };
+                // [จุดที่แก้] ใช้ localStorage แทน sessionStorage เพื่อให้ admin.html มองเห็น
+                localStorage.setItem('cyber_current_user', JSON.stringify(adminUser));
+                
+                Swal.fire({
+                    icon: 'success',
+                    title: 'ACCESS GRANTED',
+                    text: 'ยินดีต้อนรับสู่ระบบหลังบ้าน',
+                    background: '#000', color: '#fff',
+                    timer: 1000,
+                    showConfirmButton: false
+                }).then(() => {
+                    window.location.href = 'admin.html';
+                });
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'ACCESS DENIED',
+                    text: 'รหัสผ่านไม่ถูกต้อง',
+                    background: '#000', color: '#fff'
+                });
+            }
+        }
+    </script>
+</body>
+</html>
